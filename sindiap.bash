@@ -27,3 +27,9 @@ check_world_writable_dirs() {
     echo -e "\n${YELLOW}[*] Verificando diretórios com permissão de escrita para todos...${NC}"
     find / -path /proc -prune -o -path /sys -prune -o -type d -perm -0002 -ls 2>/dev/null
 }
+
+#função para encontrar arquivos SUID ou SGID:
+check_suid_sgid_files() {
+    echo -e "\n${RED}[*] Verificando arquivos com bit SUID ou SGID...${NC}"
+    find / -path /proc -prune -o -path /sys -prune -o \( -nouser -o -nogroup \) -ls 2>/dev/null
+}
